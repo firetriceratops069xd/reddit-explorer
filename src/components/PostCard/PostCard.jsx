@@ -1,14 +1,24 @@
 import "./PostCard.css";
 
-function PostCard({ post }) {
+function PostCard({ post, currentVote, onVote }) {
     return (
         <article className="post-card">
 
             {/* Voting section */}
             <div className="post-votes">
-                <button className="vote-button">▲</button>
-                <span>{post.upvotes}</span>
-                <button className="vote-button">▼</button>
+                <button 
+                    className={`vote-button ${currentVote === 1 ? "active-upvote" : ""}`}
+                    onClick={() => onVote(post.id, 1)}
+                >
+                    ▲
+                </button>
+                <span>{post.upvotes + currentVote}</span>
+                <button 
+                    className={`vote-button ${currentVote === -1 ? "active-downvote" : ""}`}
+                    onClick={() => onVote(post.id, -1)}
+                >
+                    ▼
+                </button>
             </div>
 
             {/* Main post content */}
@@ -30,7 +40,7 @@ function PostCard({ post }) {
 
                 {/* Post actions */}
                 <div className="post-actions">
-                    <button>💬{post.comments} Commenst</button>
+                    <button>💬{post.comments} Comments</button>
                     <button>↗Share</button>
                 </div>
 

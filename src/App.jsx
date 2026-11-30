@@ -7,6 +7,17 @@ import { useState } from 'react';
 
 function App() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [votes, setVotes] = useState({});
+
+  function handleVote(postId, voteType) {
+   const currentVote = votes[postId] || 0;
+   const newVote = currentVote === voteType ? 0 : voteType;
+
+   setVotes({
+    ...votes,
+    [postId]: newVote
+   })
+  }
 
   const filteredPosts = posts.filter((post) => {
     return ( 
@@ -24,7 +35,11 @@ function App() {
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
       />
-      <Feed posts={filteredPosts} />
+      <Feed 
+        votes={votes}
+        onVote={handleVote}
+        posts={filteredPosts}  
+      />
     </div>
   )
 }

@@ -105,6 +105,14 @@
     background-color: #f1f5f9;
 }
 
+.vote-button.active-upvote {
+    color: #ff4500;
+}
+
+.vote-button.active-downvote {
+    color: #7193ff;
+}
+
 @media (max-width: 600px) {
     .post-card {
         padding: 12px;

@@ -18,6 +18,7 @@
 
     width: 42px;
     height: 42px;
+    flex-shrink: 0;
 
     background-color: #ff4500;
     color: #ffffff;
@@ -61,6 +62,11 @@
 
 .menu-button:hover {
     background-color: #f1f5f9;
+}
+
+.menu-button:focus-visible {
+    outline: 2px solid #ff4500;
+    outline-offset: 2px;
 }
 
 /* Responsive styles */

@@ -21,12 +21,14 @@ function App() {
     });
   }
 
+  const normalizedSearchTerm = searchTerm.toLowerCase();
+
   const filteredPosts = posts.filter((post) => {
     return ( 
-      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.author.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.subreddit.toLowerCase().includes(searchTerm.toLowerCase()) 
+      post.title.toLowerCase().includes(normalizedSearchTerm) ||
+      post.content.toLowerCase().includes(normalizedSearchTerm) ||
+      post.author.toLowerCase().includes(normalizedSearchTerm) ||
+      post.subreddit.toLowerCase().includes(normalizedSearchTerm) 
     );
   });
 

@@ -10,13 +10,15 @@ function App() {
   const [votes, setVotes] = useState({});
 
   function handleVote(postId, voteType) {
-   const currentVote = votes[postId] || 0;
-   const newVote = currentVote === voteType ? 0 : voteType;
+    setVotes((previousVotes) => {
+      const currentVote = previousVotes[postId] || 0;
+      const newVote = currentVote === voteType ? 0 : voteType;
 
-   setVotes({
-    ...votes,
-    [postId]: newVote
-   })
+      return {
+        ...previousVotes, 
+        [postId]: newVote
+      };
+    });
   }
 
   const filteredPosts = posts.filter((post) => {

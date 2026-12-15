@@ -20,11 +20,14 @@
     outline: none;
 }
 
-.search-bar input:focus {
-    border-color: #ff4500;
+.search-bar input:focus-visible {
+    outline: 2px solid #ff4500;
+    outline-offset: 2px;
 }
 
 .search-bar button {
+    flex-shrink: 0;
+
     padding: 12px 20px;
 
     border: none;
